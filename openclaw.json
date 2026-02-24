@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.2.9",
+    "lastTouchedAt": "2026-02-13T17:15:58.592Z"
+  },
+  "wizard": {
+    "lastRunAt": "2026-02-13T17:15:58.581Z",
+    "lastRunVersion": "2026.2.9",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "auth": {
+    "profiles": {
+      "kimi-coding:default": {
+        "provider": "kimi-coding",
+        "mode": "api_key"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "kimi-coding/k2p5"
+      },
+      "models": {
+        "kimi-coding/k2p5": {
+          "alias": "Kimi K2.5"
+        }
+      },
+      "workspace": "/Users/zhaoyuewen/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true
+  },
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "token": "***REDACTED***",
+      "groupPolicy": "open",
+      "guilds": {
+        "1471872828977709097": {
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "***REDACTED***"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "calendar.add",
+        "contacts.add",
+        "reminders.add"
+      ]
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "discord": {
+        "enabled": true
+      },
+      "memos-cloud-openclaw-plugin": {
+        "enabled": true,
+        "config": {
+          "baseUrl": "https://memos.memtensor.cn/api/openmem/v1",
+          "apiKey": "mpg-test-key",
+          "recallEnabled": true,
+          "recallGlobal": true,
+          "addEnabled": true,
+          "captureStrategy": "last_turn",
+          "includeAssistant": true,
+          "memoryLimitNumber": 6,
+          "preferenceLimitNumber": 6,
+          "includePreference": true,
+          "tags": ["openclaw-test"],
+          "asyncMode": true
+        }
+      }
+    },
+    "load": {
+      "paths": ["/Users/zhaoyuewen/.openclaw/extensions/memos-cloud-openclaw-plugin"]
+    }
+  }
+}
